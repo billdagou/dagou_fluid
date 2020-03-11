@@ -29,6 +29,8 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
 
         $linkHref = 'tel:'.$tel;
         $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['from'], $this->arguments['transform']['to'], $tel) : $tel;
+print_r($tel);
+print_r($this->arguments['transform']);
 print_r($linkHref);
 print_r($linkText);
         $tagContent = $this->renderChildren();
