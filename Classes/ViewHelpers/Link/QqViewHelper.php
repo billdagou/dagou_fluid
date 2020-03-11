@@ -27,7 +27,7 @@ class QqViewHelper extends AbstractTagBasedViewHelper {
         $qq = $this->arguments['qq'];
 
         $linkHref = 'tencent://message/?uin='.$qq;
-        $linkText = htmlspecialchars($qq);
+        $linkText = $qq;
 
         $tagContent = $this->renderChildren();
         if ($tagContent !== NULL) {
