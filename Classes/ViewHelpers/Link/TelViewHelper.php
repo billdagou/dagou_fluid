@@ -28,17 +28,30 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
         $tel = $this->arguments['tel'];
 
         $linkHref = 'tel:'.$tel;
-        $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['from'], $this->arguments['transform']['to'], $tel) : $tel;
-print_r($tel);
-print_r($this->arguments['transform']);
-print_r(preg_replace('/\d{3}\d{3}\d{4}/', '($1) $2-$3', $tel));
-print_r($linkHref);
-print_r($linkText);
+        $linkText = preg_replace('/(\d{3})(\d{3})(\d{4})/', '($1) $2-$3', $tel);
+
         $tagContent = $this->renderChildren();
         if ($tagContent !== NULL) {
             $linkText = $tagContent;
         }
-print_r($linkText);
+
+        $this->tag->setContent($linkText);
+        $this->tag->addAttribute('href', $linkHref, TRUE);
+        $this->tag->forceClosingTag(TRUE);
+
+        return $this->tag->render();
+
+
+        $tel = $this->arguments['tel'];
+
+        $linkHref = 'tel:'.$tel;
+        $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['from'], $this->arguments['transform']['to'], $tel) : $tel;
+
+        $tagContent = $this->renderChildren();
+        if ($tagContent !== NULL) {
+            $linkText = $tagContent;
+        }
+
         $this->tag->setContent($linkText);
         $this->tag->addAttribute('href', $linkHref, $this->arguments['escape']);
         $this->tag->forceClosingTag(TRUE);
