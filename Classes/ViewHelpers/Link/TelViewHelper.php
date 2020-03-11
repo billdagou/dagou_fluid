@@ -25,7 +25,7 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
      * @return string
      */
     public function render() {
-        $tel = $this->arguments['tel'];
+/*        $tel = $this->arguments['tel'];
 
         $linkHref = 'tel:'.$tel;
         $linkText = preg_replace('/(\d{3})(\d{3})(\d{4})/', '($1) $2-$3', $tel);
@@ -41,12 +41,12 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
 
         return $this->tag->render();
 
-
+*/
         $tel = $this->arguments['tel'];
 
         $linkHref = 'tel:'.$tel;
         $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['from'], $this->arguments['transform']['to'], $tel) : $tel;
-
+print_r($this->arguments['transform']['from'].' | '.$this->arguments['transform']['to']);
         $tagContent = $this->renderChildren();
         if ($tagContent !== NULL) {
             $linkText = $tagContent;
