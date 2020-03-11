@@ -11,7 +11,9 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
 
     public function initializeArguments() {
         parent::initializeArguments();
-        $this->registerArgument('tel', 'string', 'Phone number.');
+        $this->registerArgument('tel', 'string', 'The phone number to be turned into a link', TRUE);
+        $this->registerArgument('transform', 'array', 'Transform the phone number format in the link text');
+        $this->registerArgument('escape', 'bool', 'Escape special characters', FALSE, TRUE);
         $this->registerUniversalTagAttributes();
         $this->registerTagAttribute('name', 'string', 'Specifies the name of an anchor');
         $this->registerTagAttribute('rel', 'string', 'Specifies the relationship between the current document and the linked document');
@@ -23,14 +25,18 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
      * @return string
      */
     public function render() {
-        $content = $this->renderChildren();
+        $tel = $this->arguments['tel'];
 
-        $tel = $this->arguments['tel'] ?: $content;
+        $linkHref = 'tel:'.$tel;
+        $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['form'], $this->arguments['transform']['to'], $tel) : $tel;
 
-        $this->tag->addAttribute('href', 'tel:'.$tel);
+        $tagContent = $this->renderChildren();
+        if ($tagContent !== NULL) {
+            $linkText = $tagContent;
+        }
 
-        $this->tag->setContent($content);
-
+        $this->tag->setContent($linkText);
+        $this->tag->addAttribute('href', $linkHref, $this->arguments['escape']);
         $this->tag->forceClosingTag(TRUE);
 
         return $this->tag->render();
