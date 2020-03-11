@@ -29,12 +29,13 @@ class TelViewHelper extends AbstractTagBasedViewHelper {
 
         $linkHref = 'tel:'.$tel;
         $linkText = $this->arguments['transform'] ? preg_replace($this->arguments['transform']['from'], $this->arguments['transform']['to'], $tel) : $tel;
-
+print_r($linkHref);
+print_r($linkText);
         $tagContent = $this->renderChildren();
         if ($tagContent !== NULL) {
             $linkText = $tagContent;
         }
-
+print_r($linkText);
         $this->tag->setContent($linkText);
         $this->tag->addAttribute('href', $linkHref, $this->arguments['escape']);
         $this->tag->forceClosingTag(TRUE);
