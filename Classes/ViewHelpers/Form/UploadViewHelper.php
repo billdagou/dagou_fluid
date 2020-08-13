@@ -52,10 +52,9 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
         $value = $this->getValueAttribute();
 
         if ($value instanceof FileReference) {
-            echo 1;
             return $value;
         }
-echo 2;
+print_r($value);
         return $this->propertyMapper->convert($value, FileReference::class);
     }
 }
