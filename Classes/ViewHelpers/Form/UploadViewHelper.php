@@ -57,23 +57,4 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
 
         return $this->propertyMapper->convert($value, FileReference::class);
     }
-
-    protected function getValueAttribute()
-    {
-        $value = null;
-
-        if ($this->respectSubmittedDataValue) {
-            $value = $this->getValueFromSubmittedFormData($value);
-            echo 1;
-        } elseif ($this->hasArgument('value')) {
-            $value = $this->arguments['value'];
-            echo 2;
-        } elseif ($this->isObjectAccessorMode()) {
-            $value = $this->getPropertyValue();
-            echo 3;
-        }
-
-        $value = $this->convertToPlainValue($value);
-        return $value;
-    }
 }
