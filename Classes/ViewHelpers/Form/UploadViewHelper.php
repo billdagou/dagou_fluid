@@ -54,7 +54,7 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
         if ($value instanceof FileReference) {
             return $value;
         }
-print_r($value);
+
         return $this->propertyMapper->convert($value, FileReference::class);
     }
 }
