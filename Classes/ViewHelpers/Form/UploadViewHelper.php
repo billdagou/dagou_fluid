@@ -25,11 +25,11 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
         if (($fileReference = $this->getFileReference()) !== NULL) {
             $name = $this->getName();
 
-            if ($fileReference->getUid() === NULL) {
-                $content .= '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
-            } else {
-                $content .= '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
+            if (($resource = $fileReference->getUid()) === NULL) {
+                $resource = 'file:'.$fileReference->getOriginalResource()->getOriginalFile()->getUid();
             }
+
+            $content .= '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$resource)).'" />';
 
             $this->templateVariableContainer->add('resource', $fileReference);
 
