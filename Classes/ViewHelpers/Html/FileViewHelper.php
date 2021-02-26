@@ -9,7 +9,7 @@ class FileViewHelper extends AbstractViewHelper {
         $this->registerArgument('file', FileReference::class, 'File reference.', TRUE);
     }
 
-    public function render(): void {
+    public function render() {
         /** @var \TYPO3\CMS\Core\Resource\File $file */
         $file = $this->arguments['file']->getOriginalResource()->getOriginalFile();
 

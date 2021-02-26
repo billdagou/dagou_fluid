@@ -3,8 +3,6 @@ namespace Dagou\DagouFluid\ViewHelpers\Typo3;
 
 use TYPO3\CMS\Core\TypoScript\Parser\TypoScriptParser;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Annotation\Inject;
-use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Frontend\Configuration\TypoScript\ConditionMatching\ConditionMatcher;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -13,11 +11,6 @@ class TypoScriptViewHelper extends AbstractViewHelper {
      * @var bool
      */
     protected $escapeOutput = FALSE;
-    /**
-     * @var \TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface
-     * @Inject
-     */
-    protected $configurationManager;
 
     public function initializeArguments() {
         $this->registerArgument('cache', 'boolean', 'Enable cache or not.', FALSE, TRUE);

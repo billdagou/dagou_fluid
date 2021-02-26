@@ -7,7 +7,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class TitleViewHelper extends AbstractViewHelper {
     use PageRenderer;
 
-    public function render(): void {
+    public function render() {
         $this->getPageRenderer()->setTitle(
             $this->renderChildren()
         );
