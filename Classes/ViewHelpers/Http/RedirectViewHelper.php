@@ -10,7 +10,7 @@ class RedirectViewHelper extends AbstractViewHelper {
         $this->registerArgument('httpStatus', 'string', 'An optional HTTP status header');
     }
 
-    public function render() {
+    public function render(): void {
         HttpUtility::redirect($this->arguments['url'] ?: $this->renderChildren(), $this->arguments['httpStatus']);
     }
 }

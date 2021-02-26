@@ -20,39 +20,20 @@ class TypoScriptViewHelper extends AbstractViewHelper {
     protected $configurationManager;
 
     public function initializeArguments() {
-        $this->registerArgument('objectPath', 'string', 'TypoScript object path.');
         $this->registerArgument('cache', 'boolean', 'Enable cache or not.', FALSE, TRUE);
     }
 
     /**
      * @return string
      */
-    public function render() {
-        if ($this->arguments['objectPath']) {
-            $pathSegments = GeneralUtility::trimExplode('.', $this->arguments['objectPath']);
+    public function render(): string {
+        $typoScriptParser = GeneralUtility::makeInstance(TypoScriptParser::class);
 
-            if (count($pathSegments)) {
-                $cObject = '';
-                $typoScript = $this->configurationManager->getConfiguration(ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT);
+        $typoScriptParser->parse($this->renderChildren(), GeneralUtility::makeInstance(ConditionMatcher::class));
 
-                foreach ($pathSegments as $segment) {
-                    if (!array_key_exists(($segment.'.'), $typoScript)) {
-                        return;
-                    }
-
-                    $cObject = $typoScript[$segment];
-                    $typoScript = $typoScript[$segment.'.'];
-                }
-            }
-        } else {
-            $typoScriptParser = GeneralUtility::makeInstance(TypoScriptParser::class);
-
-            $typoScriptParser->parse($this->renderChildren(), GeneralUtility::makeInstance(ConditionMatcher::class));
-
-            $cObject = $this->arguments['cache'] ? 'COA' : 'COA_INT';
-            $typoScript = $typoScriptParser->setup;
-        }
-
-        return $GLOBALS['TSFE']->cObj->cObjGetSingle($cObject, $typoScript);
+        return $GLOBALS['TSFE']->cObj->cObjGetSingle(
+            $this->arguments['cache'] ? 'COA' : 'COA_INT',
+            $typoScriptParser->setup
+        );
     }
 }

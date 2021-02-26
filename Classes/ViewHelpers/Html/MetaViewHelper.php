@@ -13,7 +13,7 @@ class MetaViewHelper extends AbstractViewHelper {
         $this->registerArgument('content', 'string', 'The content of the meta tag');
     }
 
-    public function render() {
+    public function render(): void {
         $this->getPageRenderer()->setMetaTag(
             $this->arguments['type'],
             $this->arguments['name'],
