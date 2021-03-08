@@ -17,7 +17,7 @@ class DownloadViewHelper extends AbstractViewHelper {
 
         $header = [
             'Content-Disposition' => 'attachment; filename='.$this->getFilename(),
-//            'Content-Length' => strlen($content),
+            'Content-Length' => strlen($content),
             'Content-Transfer-encoding' => 'binary',
             'Content-Type' => 'application/octet-stream',
             'Expires' => '0',
