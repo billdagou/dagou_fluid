@@ -23,7 +23,7 @@ class TypoScriptViewHelper extends AbstractViewHelper {
         $typoScriptParser = GeneralUtility::makeInstance(TypoScriptParser::class);
 
         $typoScriptParser->parse($this->renderChildren(), GeneralUtility::makeInstance(ConditionMatcher::class));
-
+print_r($typoScriptParser->setup);
         return $GLOBALS['TSFE']->cObj->cObjGetSingle(
             $this->arguments['cache'] ? 'COA' : 'COA_INT',
             $typoScriptParser->setup
