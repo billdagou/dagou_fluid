@@ -8,6 +8,6 @@ class FeSessionKeyViewHelper extends AbstractViewHelper {
      * @return string
      */
     public function render(): string {
-        return md5($GLOBALS['TSFE']->fe_user->getSessionId().'/'.$GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);
+        return $GLOBALS['TSFE']->fe_user->getSessionId().'-'.md5($GLOBALS['TSFE']->fe_user->getSessionId().'/'.$GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);
     }
 }
