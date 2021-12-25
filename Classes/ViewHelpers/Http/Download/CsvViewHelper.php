@@ -6,7 +6,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 class CsvViewHelper extends AbstractViewHelper {
     public function initializeArguments() {
-        $this->registerArgument('data', 'array', 'CSV data', TRUE);
+        $this->registerArgument('data', 'array', 'CSV data');
     }
 
     public function render(): string {
