@@ -20,6 +20,7 @@ class CsvViewHelper extends AbstractViewHelper {
 
     public function initializeArguments() {
         $this->registerArgument('data', 'array', 'CSV data');
+        $this->registerArgument('charset', 'string', 'Charset');
     }
 
     public function render(): string {
@@ -64,7 +65,11 @@ class CsvViewHelper extends AbstractViewHelper {
                 $value .= ':'.$column->getUid();
             }
         } else {
-            $value = str_replace('"', '\\"', $this->charsetConverter->utf8_decode($column, 'GBK'));
+            $value = str_replace(
+                '"',
+                '\\"',
+                $this->arguments['charset'] ? $this->charsetConverter->utf8_decode($column, $this->arguments['charset']) : $column
+            );
         }
 
         return $value;
