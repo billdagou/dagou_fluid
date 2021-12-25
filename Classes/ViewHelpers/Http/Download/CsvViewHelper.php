@@ -6,21 +6,8 @@ use TYPO3\CMS\Core\Charset\CharsetConverter;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 class CsvViewHelper extends AbstractViewHelper {
-    /**
-     * @var \TYPO3\CMS\Core\Charset\CharsetConverter
-     */
-    protected $charsetConverter;
-
-    /**
-     * @param \TYPO3\CMS\Core\Charset\CharsetConverter $charsetConverter
-     */
-    public function injectCharsetConverter(CharsetConverter $charsetConverter) {
-        $this->charsetConverter = $charsetConverter;
-    }
-
     public function initializeArguments() {
         $this->registerArgument('data', 'array', 'CSV data');
-        $this->registerArgument('charset', 'string', 'Charset');
     }
 
     public function render(): string {
@@ -65,11 +52,7 @@ class CsvViewHelper extends AbstractViewHelper {
                 $value .= ':'.$column->getUid();
             }
         } else {
-            $value = str_replace(
-                '"',
-                '\\"',
-                $this->arguments['charset'] ? $this->charsetConverter->utf8_decode($column, $this->arguments['charset']) : $column
-            );
+            $value = str_replace('"', '\\"', $column);
         }
 
         return $value;
