@@ -24,10 +24,8 @@ class CsvViewHelper extends AbstractViewHelper {
                     return implode(
                         ',',
                         array_map(
-                            function($column = NULL): string {
-                                return '"'
-                                    .($column === NULL ? 'NULL' : str_replace('"', '\\"', $column))
-                                    .'"';
+                            function($column): string {
+                                return '"'.$this->getValue($column).'"';
                             },
                             $line
                         )
@@ -36,5 +34,26 @@ class CsvViewHelper extends AbstractViewHelper {
                 $this->arguments['data'] ?? $this->renderChildren()
             )
         );
+    }
+
+    /**
+     * @param mixed $column
+     *
+     * @return string
+     */
+    protected function getValue($column): string {
+        if ($column === NULL) {
+            $value = 'NULL';
+        } elseif (is_object($column)) {
+            $value = get_class($column);
+
+            if (method_exists($column, 'getUid')) {
+                $value .= ':'.$column->getUid();
+            }
+        } else {
+            $value = str_replace('"', '\\"', $column);
+        }
+
+        return $value;
     }
 }
