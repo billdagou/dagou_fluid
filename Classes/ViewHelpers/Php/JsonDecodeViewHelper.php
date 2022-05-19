@@ -20,6 +20,8 @@ class JsonDecodeViewHelper extends AbstractViewHelper {
      * @return mixed
      */
     public static function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext) {
+        print_r($arguments['json'] ?? $renderChildrenClosure());
+
         return json_decode($arguments['json'] ?? $renderChildrenClosure(), $arguments['assoc'], $arguments['depth'], $arguments['options']);
     }
 }
