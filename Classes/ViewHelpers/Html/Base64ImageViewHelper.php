@@ -95,7 +95,7 @@ class Base64ImageViewHelper extends AbstractTagBasedViewHelper {
                     $this->tag->addAttribute('data-focus-area', $focusArea->makeAbsoluteBasedOnFile($image));
                 }
             }
-            $this->tag->addAttribute('src', 'data:'.$processedImage->getMimeType().';base64,'.$processedImage->getContents());
+            $this->tag->addAttribute('src', 'data:'.$processedImage->getMimeType().';base64,'.base64_encode($processedImage->getContents()));
             $this->tag->addAttribute('width', $processedImage->getProperty('width'));
             $this->tag->addAttribute('height', $processedImage->getProperty('height'));
 
