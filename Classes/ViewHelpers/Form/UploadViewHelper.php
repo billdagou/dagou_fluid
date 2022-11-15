@@ -31,6 +31,7 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
 
     /**
      * @return string
+     * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     public function render(): string {
         $content = '';
@@ -55,7 +56,8 @@ class UploadViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\UploadViewHelpe
     }
 
     /**
-     * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference|NULL
+     * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference|null
+     * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     protected function getFileReference(): ?FileReference {
         if ($this->getMappingResultsForProperty()->hasErrors()) {
