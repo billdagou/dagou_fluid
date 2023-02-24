@@ -23,7 +23,8 @@ class FileViewHelper extends AbstractViewHelper {
             ($this->viewHelperVariableContainer->get(DownloadViewHelper::class, 'filename') ?: $file->getNameWithoutExtension())
                 .'.'.$file->getExtension()
         );
-
+print_r($file->getPublicUrl());
+die();
         return file_get_contents($file->getPublicUrl());
     }
 }
