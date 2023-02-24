@@ -24,8 +24,7 @@ class FileViewHelper extends AbstractViewHelper {
             ($this->viewHelperVariableContainer->get(DownloadViewHelper::class, 'filename') ?: $file->getNameWithoutExtension())
                 .'.'.$file->getExtension()
         );
-print_r(Environment::getPublicPath());
-die();
+
         return file_get_contents(Environment::getPublicPath().$file->getPublicUrl());
     }
 }
