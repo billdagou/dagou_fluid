@@ -17,14 +17,14 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
     /**
      * @param \TYPO3\CMS\Extbase\Security\Cryptography\HashService $hashService
      */
-    public function injectHashService(HashService $hashService) {
+    public function injectHashService(HashService $hashService): void {
         $this->hashService = $hashService;
     }
 
     /**
      * @param \TYPO3\CMS\Extbase\Property\PropertyMapper $propertyMapper
      */
-    public function injectPropertyMapper(PropertyMapper $propertyMapper) {
+    public function injectPropertyMapper(PropertyMapper $propertyMapper): void {
         $this->propertyMapper = $propertyMapper;
     }
 
