@@ -9,6 +9,9 @@ class IsLoadedViewHelper extends AbstractViewHelper {
         $this->registerArgument('extKey', 'string', 'Extension key.', TRUE);
     }
 
+    /**
+     * @return bool
+     */
     public function render(): bool {
         return ExtensionManagementUtility::isLoaded($this->arguments['extKey']);
     }
