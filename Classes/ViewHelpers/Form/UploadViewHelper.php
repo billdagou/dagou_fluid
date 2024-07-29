@@ -44,21 +44,20 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
      * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     public function render(): string {
-        $hiddenValue = '';
         $content = '';
 
         if (($fileReference = $this->getFileReference()) !== NULL) {
             $name = $this->getName();
 
             if ($fileReference->getUid() === NULL) {
-                $hiddenValue = '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
+                $content .= '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
             } else {
-                $hiddenValue = '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
+                $content .= '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
             }
 
             $this->templateVariableContainer->add('resource', $fileReference);
 
-            $content = $this->renderChildren();
+            $content .= $this->renderChildren();
 
             $this->templateVariableContainer->remove('resource');
         }
@@ -78,7 +77,7 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
 
         $this->setErrorClassAttribute();
 
-        return $hiddenValue.$this->tag->render().$content;
+        return $content.$this->tag->render();
     }
 
     /**
