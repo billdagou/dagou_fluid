@@ -35,7 +35,6 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
         $this->registerTagAttribute('multiple', 'string', 'Specifies that the file input element should allow multiple selection of files');
         $this->registerTagAttribute('accept', 'string', 'Specifies the allowed file extensions to upload via comma-separated list, example ".png,.gif"');
         $this->registerArgument('errorClass', 'string', 'CSS class to set if there are errors for this ViewHelper', FALSE, 'f3-form-error');
-        $this->registerArgument('fieldFirst', 'boolean', 'Insert the field above the rendered content', FALSE, TRUE);
 
         $this->registerUniversalTagAttributes();
     }
@@ -79,7 +78,7 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
 
         $this->setErrorClassAttribute();
 
-        return $this->arguments['fieldFirst'] ? $hiddenValue.$this->tag->render().$content : $content.$hiddenValue.$this->tag->render();
+        return $hiddenValue.$this->tag->render().$content;
     }
 
     /**
