@@ -35,6 +35,8 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
         $this->registerTagAttribute('multiple', 'string', 'Specifies that the file input element should allow multiple selection of files');
         $this->registerTagAttribute('accept', 'string', 'Specifies the allowed file extensions to upload via comma-separated list, example ".png,.gif"');
         $this->registerArgument('errorClass', 'string', 'CSS class to set if there are errors for this ViewHelper', FALSE, 'f3-form-error');
+        $this->registerArgument('insertAbove', 'boolean', 'Insert the rendered content above the field', TRUE);
+        $this->registerArgument('insertBelow', 'boolean', 'Insert the rendered content below the field', FALSE);
 
         $this->registerUniversalTagAttributes();
     }
@@ -44,20 +46,21 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
      * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     public function render(): string {
+        $hiddenValue = '';
         $content = '';
 
         if (($fileReference = $this->getFileReference()) !== NULL) {
             $name = $this->getName();
 
             if ($fileReference->getUid() === NULL) {
-                $content .= '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
+                $hiddenValue = '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
             } else {
-                $content .= '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
+                $hiddenValue = '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
             }
 
             $this->templateVariableContainer->add('resource', $fileReference);
 
-            $content .= $this->renderChildren();
+            $content = $this->renderChildren();
 
             $this->templateVariableContainer->remove('resource');
         }
@@ -77,7 +80,9 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
 
         $this->setErrorClassAttribute();
 
-        return $content.$this->tag->render();
+        return ($this->arguments['insertAbove'] ? $content : '')
+            .$hiddenValue.$this->tag->render()
+            .($this->arguments['insertBelow'] ? $content : '');
     }
 
     /**
