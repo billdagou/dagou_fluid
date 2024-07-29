@@ -45,25 +45,6 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
      * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     public function render(): string {
-        $hiddenValue = '';
-        $content = '';
-
-        if (($fileReference = $this->getFileReference()) !== NULL) {
-            $name = $this->getName();
-
-            if ($fileReference->getUid() === NULL) {
-                $hiddenValue = '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
-            } else {
-                $hiddenValue = '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
-            }
-
-            $this->templateVariableContainer->add('resource', $fileReference);
-
-            $content = $this->renderChildren();
-
-            $this->templateVariableContainer->remove('resource');
-        }
-
         $name = $this->getName();
         $allowedFields = ['name', 'type', 'tmp_name', 'error', 'size'];
         foreach ($allowedFields as $fieldName) {
@@ -77,9 +58,38 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
             $this->tag->addAttribute('name', $name);
         }
 
+        $fileReference = $this->getFileReference();
+
         $this->setErrorClassAttribute();
 
-        return $this->arguments['fieldFirst'] ? $hiddenValue.$this->tag->render().$content : $content.$hiddenValue.$this->tag->render();
+        $this->templateVariableContainer->add('resource', $fileReference);
+
+        $content = $this->renderChildren();
+
+        $this->templateVariableContainer->remove('resource');
+
+        return $this->arguments['fieldFirst'] ?
+            $this->renderHiddenFieldForFileReference($fileReference).$this->tag->render().$content :
+            $content.$this->renderHiddenFieldForFileReference($fileReference).$this->tag->render();
+    }
+
+    /**
+     * @param \TYPO3\CMS\Extbase\Domain\Model\FileReference|null $fileReference
+     *
+     * @return string
+     */
+    protected function renderHiddenFieldForFileReference(?FileReference $fileReference = NULL): string {
+        if ($fileReference !== NULL) {
+            $name = $this->getName();
+
+            if ($fileReference->getUid() === NULL) {
+                return '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
+            } else {
+                return '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
+            }
+        }
+
+        return '';
     }
 
     /**
