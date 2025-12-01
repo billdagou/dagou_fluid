@@ -3,11 +3,17 @@ namespace Dagou\DagouFluid\ViewHelpers\Http;
 
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class DownloadViewHelper extends AbstractViewHelper {
-    public function initializeArguments() {
+final class DownloadViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
+    public function initializeArguments(): void {
         $this->registerArgument('filename', 'string', 'Downloaded filename');
     }
 
+    /**
+     * @return void
+     */
     public function render():void {
         ob_clean();
 
@@ -39,8 +45,10 @@ class DownloadViewHelper extends AbstractViewHelper {
 
     /**
      * @param array $header
+     *
+     * @return void
      */
-    protected function renderHeader(array $header) {
+    protected function renderHeader(array $header): void {
         foreach ($header as $k => $v) {
             header($k.': '.$v);
         }

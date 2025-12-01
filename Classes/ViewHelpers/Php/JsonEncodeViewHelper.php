@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class JsonEncodeViewHelper extends AbstractViewHelper{
+final class JsonEncodeViewHelper extends AbstractViewHelper{
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('value', 'mixed', 'The value being encoded');
         $this->registerArgument('options', 'int', 'Bitmask', FALSE, 0);

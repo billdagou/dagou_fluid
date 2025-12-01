@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class Base64EncodeViewHelper extends AbstractViewHelper {
+final class Base64EncodeViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('data', 'string', 'The data to encode');
     }

@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class RangeViewHelper extends AbstractViewHelper {
+final class RangeViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('start', 'string|int|float', 'First value of the sequence');
         $this->registerArgument('end', 'string|int|float', 'The sequence is ended upon reaching the end value');

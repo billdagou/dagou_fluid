@@ -1,12 +1,13 @@
 <?php
 namespace Dagou\DagouFluid\ViewHelpers\Typo3;
 
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Messaging\FlashMessageService;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Service\ExtensionService;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class FlashMessagesViewHelper extends AbstractViewHelper {
+final class FlashMessagesViewHelper extends AbstractViewHelper {
     protected ExtensionService $extensionService;
     protected FlashMessageService $flashMessageService;
 
@@ -32,6 +33,9 @@ class FlashMessagesViewHelper extends AbstractViewHelper {
         $this->flashMessageService = $flashMessageService;
     }
 
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('identifier', 'string', 'Flash-message queue identifier');
         $this->registerArgument('severity', 'string', 'Optional severity, must be either of one of \TYPO3\CMS\Core\Messaging\FlashMessage constants');
@@ -45,11 +49,14 @@ class FlashMessagesViewHelper extends AbstractViewHelper {
         $severity = $this->severities[$this->arguments['severity']] ?? NULL;
         $getAllMessagesFunc = $this->arguments['flush'] ? 'getAllMessagesAndFlush' : 'getAllMessages';
 
-        if ($this->arguments['identifier'] === NULL) {
+        if ($this->arguments['identifier'] === NULL && $this->renderingContext->hasAttribute(ServerRequestInterface::class)) {
+            /** @var \Psr\Http\Message\ServerRequestInterface $request */
+            $request = $this->renderingContext->getAttribute(ServerRequestInterface::class);
+
             $this->arguments['identifier'] = 'extbase.flashmessages.'
                 .$this->extensionService->getPluginNamespace(
-                    $this->renderingContext->getControllerContext()->getRequest()->getControllerExtensionName(),
-                    $this->renderingContext->getControllerContext()->getRequest()->getPluginName()
+                    $request->getControllerExtensionName(),
+                    $request->getPluginName()
                 );
         }
 

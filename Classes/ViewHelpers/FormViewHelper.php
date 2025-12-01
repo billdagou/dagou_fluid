@@ -3,7 +3,7 @@ namespace Dagou\DagouFluid\ViewHelpers;
 
 use TYPO3\CMS\Fluid\ViewHelpers\FormViewHelper as FluidFormViewHelper;
 
-class FormViewHelper extends FluidFormViewHelper {
+final class FormViewHelper extends FluidFormViewHelper {
     /**
      * @return string
      */

@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class StrReplaceViewHelper extends AbstractViewHelper {
+final class StrReplaceViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('search', 'mixed', 'The value being searched for', TRUE);
         $this->registerArgument('replace', 'mixed', 'The replacement value that replaces found search values', TRUE);
@@ -18,7 +21,7 @@ class StrReplaceViewHelper extends AbstractViewHelper {
      *
      * @return mixed
      */
-    public static function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext) {
+    public static function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext): mixed {
         return str_replace($arguments['search'], $arguments['replace'], $arguments['subject'] ?? $renderChildrenClosure());
     }
 }
