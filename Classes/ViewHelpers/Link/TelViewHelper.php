@@ -17,7 +17,6 @@ final class TelViewHelper extends AbstractTagBasedViewHelper {
 
         $this->registerArgument('tel', 'string', 'The phone number to be turned into a link', TRUE);
         $this->registerArgument('transform', 'array', 'Transform the phone number format in the link text');
-        $this->registerArgument('escape', 'bool', 'Escape special characters', FALSE, TRUE);
     }
 
     /**
@@ -33,7 +32,7 @@ final class TelViewHelper extends AbstractTagBasedViewHelper {
         }
 
         $this->tag->setContent($linkText);
-        $this->tag->addAttribute('href', $linkHref, $this->arguments['escape']);
+        $this->tag->addAttribute('href', $linkHref);
         $this->tag->forceClosingTag(TRUE);
 
         return $this->tag->render();
