@@ -16,7 +16,9 @@ final class BaseUrlViewHelper extends AbstractViewHelper {
 
         $pageRenderer->setHeadTag(
             $pageRenderer->getHeadTag()
-                .'<base href="'.GeneralUtility::getIndpEnv('TYPO3_SITE_URL').'" />'
+                .'<base href="'.GeneralUtility::getIndpEnv('TYPO3_SITE_URL').'"'
+                    .($pageRenderer->getDocType()->isXmlCompliant() ? ' /' : '')
+                .'>'
         );
     }
 }
