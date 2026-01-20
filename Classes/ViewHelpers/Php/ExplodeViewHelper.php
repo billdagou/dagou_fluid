@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class ExplodeViewHelper extends AbstractViewHelper {
+final class ExplodeViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('delimiter', 'string', 'The boundary string', TRUE);
         $this->registerArgument('string', 'string', 'The input string');

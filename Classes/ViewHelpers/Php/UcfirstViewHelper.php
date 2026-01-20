@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class UcfirstViewHelper extends AbstractViewHelper {
+final class UcfirstViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('str', 'string', 'The input string');
     }

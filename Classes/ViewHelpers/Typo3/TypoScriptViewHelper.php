@@ -6,7 +6,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\Configuration\TypoScript\ConditionMatching\ConditionMatcher;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class TypoScriptViewHelper extends AbstractViewHelper {
+final class TypoScriptViewHelper extends AbstractViewHelper {
     /**
      * @var bool
      */

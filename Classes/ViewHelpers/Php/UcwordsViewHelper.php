@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class UcwordsViewHelper extends AbstractViewHelper {
+final class UcwordsViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('str', 'string', 'The input string');
         $this->registerArgument('delimiters', 'string', 'The optional delimiters contains the word separator characters', FALSE, "\t\r\n\f\v");

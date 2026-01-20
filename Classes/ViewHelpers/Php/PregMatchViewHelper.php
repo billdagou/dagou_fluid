@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class PregMatchViewHelper extends AbstractViewHelper {
+final class PregMatchViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('pattern', 'string', 'The pattern to search for, as a string', TRUE);
         $this->registerArgument('subject', 'string', 'The input string');

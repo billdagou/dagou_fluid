@@ -6,7 +6,10 @@ use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class FileViewHelper extends AbstractViewHelper {
+final class FileViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('file', FileReference::class, 'File reference');
     }

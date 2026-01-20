@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class JsonDecodeViewHelper extends AbstractViewHelper {
+final class JsonDecodeViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('json', 'string', 'The json string being decoded');
         $this->registerArgument('assoc', 'boolean', 'Assoc', FALSE, FALSE);

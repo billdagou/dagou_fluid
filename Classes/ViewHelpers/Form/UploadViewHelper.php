@@ -1,12 +1,12 @@
 <?php
 namespace Dagou\DagouFluid\ViewHelpers\Form;
 
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Property\PropertyMapper;
-use TYPO3\CMS\Extbase\Security\Cryptography\HashService;
 use TYPO3\CMS\Fluid\ViewHelpers\Form\AbstractFormFieldViewHelper;
 
-class UploadViewHelper extends AbstractFormFieldViewHelper {
+final class UploadViewHelper extends AbstractFormFieldViewHelper {
     /**
      * @var string
      */
@@ -15,7 +15,9 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
     protected PropertyMapper $propertyMapper;
 
     /**
-     * @param \TYPO3\CMS\Extbase\Security\Cryptography\HashService $hashService
+     * @param \TYPO3\CMS\Core\Crypto\HashService $hashService
+     *
+     * @return void
      */
     public function injectHashService(HashService $hashService): void {
         $this->hashService = $hashService;
@@ -28,16 +30,14 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
         $this->propertyMapper = $propertyMapper;
     }
 
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         parent::initializeArguments();
 
-        $this->registerTagAttribute('disabled', 'string', 'Specifies that the input element should be disabled when the page loads');
-        $this->registerTagAttribute('multiple', 'string', 'Specifies that the file input element should allow multiple selection of files');
-        $this->registerTagAttribute('accept', 'string', 'Specifies the allowed file extensions to upload via comma-separated list, example ".png,.gif"');
         $this->registerArgument('errorClass', 'string', 'CSS class to set if there are errors for this ViewHelper', FALSE, 'f3-form-error');
         $this->registerArgument('fieldFirst', 'boolean', 'Insert the field above the rendered content', FALSE, TRUE);
-
-        $this->registerUniversalTagAttributes();
     }
 
     /**
@@ -45,14 +45,21 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
      * @throws \TYPO3\CMS\Extbase\Property\Exception
      */
     public function render(): string {
+        $multiple = isset($this->additionalArguments['multiple']);
         $name = $this->getName();
         $allowedFields = ['name', 'type', 'tmp_name', 'error', 'size'];
         foreach ($allowedFields as $fieldName) {
-            $this->registerFieldNameForFormTokenGeneration($name . '[' . $fieldName . ']');
+            if ($multiple) {
+                $formTokenFieldName = sprintf('%s[*][%s]', $name, $fieldName);
+            } else {
+                $formTokenFieldName = $name . '[' . $fieldName . ']';
+            }
+
+            $this->registerFieldNameForFormTokenGeneration($formTokenFieldName);
         }
         $this->tag->addAttribute('type', 'file');
 
-        if (isset($this->arguments['multiple'])) {
+        if ($multiple) {
             $this->tag->addAttribute('name', $name . '[]');
         } else {
             $this->tag->addAttribute('name', $name);
@@ -60,13 +67,13 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
 
         $fileReference = $this->getFileReference();
 
-        $this->setErrorClassAttribute();
-
         $this->templateVariableContainer->add('resource', $fileReference);
 
         $content = $this->renderChildren();
 
         $this->templateVariableContainer->remove('resource');
+
+        $this->setErrorClassAttribute();
 
         return $this->arguments['fieldFirst'] ?
             $this->renderHiddenFieldForFileReference($fileReference).$this->tag->render().$content :
@@ -83,9 +90,9 @@ class UploadViewHelper extends AbstractFormFieldViewHelper {
             $name = $this->getName();
 
             if ($fileReference->getUid() === NULL) {
-                return '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid())).'" />';
+                return '<input type="hidden" name="'.$name.'[__resource]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getOriginalResource()->getOriginalFile()->getUid(), 'FileReference')).'" />';
             } else {
-                return '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid())).'" />';
+                return '<input type="hidden" name="'.$name.'[__identity]" value="'.htmlspecialchars($this->hashService->appendHmac((string)$fileReference->getUid(), 'FileReference')).'" />';
             }
         }
 

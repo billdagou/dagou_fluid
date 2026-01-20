@@ -3,7 +3,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Typo3;
 
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class ExtConfViewHelper extends AbstractViewHelper {
+final class ExtConfViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('extKey', 'string', 'Extension key.', TRUE);
         $this->registerArgument('path', 'string', 'Configuration path.', FALSE, '');

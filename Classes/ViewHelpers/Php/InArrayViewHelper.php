@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Php;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class InArrayViewHelper extends AbstractViewHelper {
+final class InArrayViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('needle', 'mixed', 'The searched value');
         $this->registerArgument('haystack', \Iterator::class, 'The array', TRUE);

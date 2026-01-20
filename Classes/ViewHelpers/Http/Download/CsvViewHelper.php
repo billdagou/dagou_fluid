@@ -4,7 +4,10 @@ namespace Dagou\DagouFluid\ViewHelpers\Http\Download;
 use Dagou\DagouFluid\ViewHelpers\Http\DownloadViewHelper;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-class CsvViewHelper extends AbstractViewHelper {
+final class CsvViewHelper extends AbstractViewHelper {
+    /**
+     * @return void
+     */
     public function initializeArguments(): void {
         $this->registerArgument('data', 'array', 'CSV data');
     }
